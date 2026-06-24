@@ -1,0 +1,225 @@
+/* ============================================================
+   IntelliSeat – Global Styles
+   ============================================================ */
+
+:root {
+  --bg:       #f3f6fb;
+  --surface:  #ffffff;
+  --primary:  #1f5eff;
+  --danger:   #e53e3e;
+  --text:     #1d2433;
+  --muted:    #6b7280;
+  --border:   #e5e7eb;
+  --radius:   10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ── Top bar ─────────────────────────────────────────────── */
+
+.topbar {
+  background: linear-gradient(135deg, #1f5eff, #123ec5);
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+}
+.topbar h1 { margin: 0; font-size: 1.5rem; }
+.topbar p  { margin: 6px 0 0; opacity: 0.9; font-size: 0.95rem; }
+
+/* ── Nav ─────────────────────────────────────────────────── */
+
+.navbar {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: #fff;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.navbar a {
+  text-decoration: none;
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+.navbar a.active,
+.navbar a:hover {
+  background: #e8efff;
+  color: #163fae;
+}
+
+/* ── Layout ──────────────────────────────────────────────── */
+
+.container {
+  max-width: 1050px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+/* ── Card ────────────────────────────────────────────────── */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+.card h2 { margin: 0 0 14px; font-size: 1.1rem; }
+.card h3 { margin: 0 0 8px; }
+
+/* ── Form grid ───────────────────────────────────────────── */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+/* ── Field wrapper (input + error) ───────────────────────── */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.field-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ── Inputs & selects ────────────────────────────────────── */
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus,
+select:focus {
+  border-color: var(--primary);
+}
+
+/* ── Error text ──────────────────────────────────────────── */
+
+.error {
+  font-size: 0.75rem;
+  color: var(--danger);
+  min-height: 16px;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: center;
+  text-decoration: none;
+  background: var(--primary);
+  color: #fff;
+  transition: opacity 0.15s;
+  align-self: end;
+}
+.btn:hover { opacity: 0.88; }
+
+.btn-danger {
+  background: var(--danger);
+}
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+/* ── Search bar ──────────────────────────────────────────── */
+
+.search-bar {
+  margin-bottom: 12px;
+}
+.search-bar input {
+  max-width: 360px;
+}
+
+/* ── Table ───────────────────────────────────────────────── */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+}
+th {
+  background: #f7f9fd;
+  font-weight: 600;
+}
+tr:hover td { background: #fafbff; }
+
+/* ── Muted text ──────────────────────────────────────────── */
+
+.muted-text {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 12px;
+}
+
+/* ── Toast notifications ─────────────────────────────────── */
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: #fff;
+  background: #1a7f4b;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 9999;
+  max-width: 340px;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.toast.toast-danger { background: var(--danger); }
+.toast.toast-success { background: #1a7f4b; }
+
+/* ── Dashboard grid cards ────────────────────────────────── */
+
+.card .btn {
+  margin-top: 10px;
+}

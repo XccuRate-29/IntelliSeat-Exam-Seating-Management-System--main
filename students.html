@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students – Exam Seating System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Exam Seating Management</h1>
+    <p>Students</p>
+  </header>
+
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="students.html" class="active">Students</a>
+    <a href="exams.html">Exams</a>
+    <a href="seating.html">Seating</a>
+    <a href="shifts.html">Shifts</a>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2>Add Student</h2>
+      <form id="studentForm" class="form-grid" novalidate>
+        <div class="field">
+          <input type="text" id="studentRoll" placeholder="Roll Number" autocomplete="off">
+          <span class="error" id="errStudentRoll"></span>
+        </div>
+        <div class="field">
+          <input type="text" id="studentName" placeholder="Student Name" autocomplete="off">
+          <span class="error" id="errStudentName"></span>
+        </div>
+        <div class="field">
+          <input type="text" id="studentBranch" placeholder="Branch (e.g. CSE)" autocomplete="off">
+          <span class="error" id="errStudentBranch"></span>
+        </div>
+        <button type="submit" class="btn">Add Student</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Student List</h2>
+      <div class="search-bar">
+        <input type="text" id="studentSearch" placeholder="Search by name, roll or branch…">
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Roll No.</th>
+            <th>Name</th>
+            <th>Branch</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

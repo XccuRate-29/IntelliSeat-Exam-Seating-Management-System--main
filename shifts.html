@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shifts – Exam Seating System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Exam Seating Management</h1>
+    <p>Shifts</p>
+  </header>
+
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="students.html">Students</a>
+    <a href="exams.html">Exams</a>
+    <a href="seating.html">Seating</a>
+    <a href="shifts.html" class="active">Shifts</a>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2>Add Shift</h2>
+      <form id="shiftForm" class="form-grid" novalidate>
+        <div class="field">
+          <input type="number" id="shiftId" placeholder="Shift ID" min="1" autocomplete="off">
+          <span class="error" id="errShiftId"></span>
+        </div>
+        <div class="field">
+          <input type="text" id="shiftName" placeholder="Shift Name (e.g. Morning)" autocomplete="off">
+          <span class="error" id="errShiftName"></span>
+        </div>
+        <div class="field">
+          <label class="field-label">Start Time</label>
+          <input type="time" id="shiftStartTime">
+          <span class="error" id="errShiftStart"></span>
+        </div>
+        <div class="field">
+          <label class="field-label">End Time</label>
+          <input type="time" id="shiftEndTime">
+          <span class="error" id="errShiftEnd"></span>
+        </div>
+        <button type="submit" class="btn">Add Shift</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Shift List</h2>
+      <div class="search-bar">
+        <input type="text" id="shiftSearch" placeholder="Search by ID, name or time…">
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Shift ID</th>
+            <th>Name</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="shiftTableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

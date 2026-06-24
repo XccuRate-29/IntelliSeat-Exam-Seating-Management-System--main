@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seating – Exam Seating System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Exam Seating Management</h1>
+    <p>Seating</p>
+  </header>
+
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="students.html">Students</a>
+    <a href="exams.html">Exams</a>
+    <a href="seating.html" class="active">Seating</a>
+    <a href="shifts.html">Shifts</a>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2>Generate Seating Plan</h2>
+      <p class="muted-text">
+        Students are assigned seats using a round-robin algorithm that interleaves
+        branches to ensure same-branch students are not seated together.
+      </p>
+      <form id="seatingForm" class="form-grid" novalidate>
+        <div class="field">
+          <input type="text" id="hallName" placeholder="Hall Name (e.g. Hall A)" autocomplete="off">
+          <span class="error" id="errHallName"></span>
+        </div>
+        <div class="field">
+          <input type="number" id="hallCapacity" placeholder="Hall Capacity" min="1" autocomplete="off">
+          <span class="error" id="errHallCapacity"></span>
+        </div>
+        <div class="field">
+          <select id="seatingExam">
+            <option value="">-- Select Exam --</option>
+          </select>
+          <span class="error" id="errSeatingExam"></span>
+        </div>
+        <div class="field">
+          <select id="seatingShift">
+            <option value="">-- Select Shift --</option>
+          </select>
+          <span class="error" id="errSeatingShift"></span>
+        </div>
+        <button type="submit" class="btn">Generate Plan</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Seating Plan</h2>
+      <div id="seatingOutput" class="muted-text">No seating plan generated yet.</div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
